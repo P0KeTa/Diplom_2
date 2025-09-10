@@ -10,7 +10,7 @@ public class CreateUserAPITest extends BaseTestAPI {
 
     @DisplayName("Создание уникального пользователя")
     @Test
-    public void createCourierValidData() {
+    public void createCourierValidDataTest() {
         response.then()
                 .statusCode(HTTP_OK)
                 .assertThat().body("success", equalTo(true))
@@ -22,7 +22,7 @@ public class CreateUserAPITest extends BaseTestAPI {
 
     @DisplayName("Создание пользователя, который уже зарегистрирован")
     @Test
-    public void createCourierSameData() {
+    public void createCourierSameDataTest() {
         createUser(userForCreate)
                 .then()
                 .statusCode(HTTP_FORBIDDEN)
@@ -32,7 +32,7 @@ public class CreateUserAPITest extends BaseTestAPI {
 
     @DisplayName("Создание пользователя без поля email")
     @Test
-    public void createCourierWithoutEmailField() {
+    public void createCourierWithoutEmailFieldTest() {
         userForCreate.setEmail("");
         createUser(userForCreate)
                 .then()
@@ -43,7 +43,7 @@ public class CreateUserAPITest extends BaseTestAPI {
 
     @DisplayName("Создание пользователя без поля password")
     @Test
-    public void createCourierWithoutPasswordField() {
+    public void createCourierWithoutPasswordFieldTest() {
         userForCreate.setPassword("");
         createUser(userForCreate)
                 .then()
@@ -54,7 +54,7 @@ public class CreateUserAPITest extends BaseTestAPI {
 
     @DisplayName("Создание пользователя без поля name")
     @Test
-    public void createCourierWithoutNameField() {
+    public void createCourierWithoutNameFieldTest() {
         userForCreate.setName("");
         createUser(userForCreate)
                 .then()

@@ -3,10 +3,10 @@ package steps;
 import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import models.Order;
 
 import static data.TestData.*;
 import static io.restassured.RestAssured.given;
-import static java.lang.String.format;
 
 public class OrderSteps {
 
@@ -19,13 +19,11 @@ public class OrderSteps {
     }
 
     @Step("Создание заказа")
-    public static Response createOrder(String ingredients, String accessToken) {
-        String body = format("{\"ingredients\": [\"%s\"]}", ingredients);
-
+    public static Response createOrder(Order order, String accessToken) {
         return given()
                 .contentType(ContentType.JSON)
                 .header("Authorization", accessToken)
-                .body(body)
+                .body(order)
                 .post(PATH_ORDER_CREATE)
                 .then()
                 .extract().response();

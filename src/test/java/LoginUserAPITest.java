@@ -11,7 +11,7 @@ public class LoginUserAPITest extends BaseTestAPI {
 
     @DisplayName("Вход под существующим пользователем")
     @Test
-    public void loginUserValidData() {
+    public void loginUserValidDataTest() {
         loginUser(userForLogin).then()
                 .statusCode(HTTP_OK)
                 .assertThat().body("success", equalTo(true))
@@ -24,7 +24,7 @@ public class LoginUserAPITest extends BaseTestAPI {
 
     @DisplayName("Вход с неверным логином")
     @Test
-    public void loginUserWithInvalidLogin() {
+    public void loginUserWithInvalidLoginTest() {
         userForLogin.setEmail("David@gmail.com");
         loginUser(userForLogin).then()
                 .statusCode(HTTP_UNAUTHORIZED)
@@ -34,7 +34,7 @@ public class LoginUserAPITest extends BaseTestAPI {
 
     @DisplayName("Вход с неверным паролем")
     @Test
-    public void loginUserWithInvalidPassword() {
+    public void loginUserWithInvalidPasswordTest() {
         userForLogin.setPassword("4321");
         loginUser(userForLogin).then()
                 .statusCode(HTTP_UNAUTHORIZED)

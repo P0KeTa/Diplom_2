@@ -1,6 +1,7 @@
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
+import models.Order;
 import models.User;
 import org.junit.After;
 import org.junit.Before;
@@ -13,6 +14,7 @@ public class BaseTestAPI {
     Response response;
     User userForCreate;
     User userForLogin;
+    Order order;
 
     public static final String BASE_URL = "https://stellarburgers.nomoreparties.site/";
 

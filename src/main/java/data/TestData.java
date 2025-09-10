@@ -1,10 +1,13 @@
 package data;
 
+import net.datafaker.Faker;
+
 public class TestData {
     //Данные пользователя
-    public static final String EMAIL = "david26@gmail.com";
-    public static final String PASSWORD = "1234";
-    public static final String NAME = "David";
+    static Faker faker = new Faker();
+    public static final String EMAIL = faker.internet().emailAddress();
+    public static final String PASSWORD = faker.internet().password();
+    public static final String NAME = faker.name().firstName();
 
     //Данные запросов
     public static final String PATH_USER_REGISTER = "/api/auth/register";

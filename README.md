@@ -11,6 +11,7 @@
 - Allure (JUnit4 + Rest Assured) 2.29.1
 - Gson 2.13.1
 - Lombok 1.18.38
+- Data Faker 1.9.0
 
 ## 🧪 Что покрыто автотестами
 - Создание пользователя
